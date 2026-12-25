@@ -13,7 +13,7 @@ angular frequency of each wave ray.
 > 使用示例见[中文程序说明书（PDF）](docs/RWRT_ns_Program_Manual_ZH.pdf)或
 > [中文 Word 版](docs/RWRT_ns_Program_Manual_ZH.docx)。
 
-![Ray paths and evolving frequency for the idealised time-varying example](docs/figures/ideal_time_varying_rays.png)
+![Ray paths and evolving frequency for the idealised time-varying example](ideal_time_varying_rays.png)
 
 *Twelve-day ray integration for a periodically modulated solid-body zonal flow.
 Panel (a) shows ray paths (continuous longitude, not wrapped); panel (b) shows
