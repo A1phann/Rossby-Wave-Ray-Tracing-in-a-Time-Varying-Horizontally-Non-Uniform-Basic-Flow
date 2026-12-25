@@ -1,8 +1,9 @@
 """Ray-tracing engine for barotropic Rossby waves on a time-varying background.
 
 The ray state contains the longitude, latitude, two components of the local
-wavenumber, a WKB amplitude factor, two group-velocity components, and the
-angular frequency.  The time integration is performed by :meth:`WR.ray_run`.
+wavenumber, a WKB amplitude factor, two group-velocity components, the
+cumulative phase change, and the angular frequency.  The time integration is
+performed by :meth:`WR.ray_run`.
 """
 
 import sys
@@ -22,10 +23,10 @@ nb_para_dic = {
     "cache": True,
 }
 
-_RETURN_SIGNATURE = "Tuple((" + "f8[:,:,:]," * 8 + "))"
-_ARGUMENT_SIGNATURE = "(" + "f8[:,:,:]," * 19 + "f8[:,:,:])"
+_RETURN_SIGNATURE = "Tuple((" + "f8[:,:,:]," * 9 + "))"
+_ARGUMENT_SIGNATURE = "(" + "f8[:,:,:]," * 20 + "f8[:,:,:])"
 _SIGNATURE = _RETURN_SIGNATURE + _ARGUMENT_SIGNATURE
-# The kernel returns eight 3-D arrays and accepts twenty 3-D arrays.  The
+# The kernel returns nine 3-D arrays and accepts twenty-one 3-D arrays.  The
 # explicit signature keeps the hot loop monomorphic and compatible with
 # Numba's on-disk cache.  It must be updated if the kernel signature changes.
 
@@ -45,6 +46,7 @@ def core_diffun(
     kx,
     ky,
     amp,
+    freq,
     fmu,
     fmv,
     fmut,
@@ -70,7 +72,7 @@ def core_diffun(
     are the a-scaled, Mercator-frame quantities supplied by
     :meth:`bs.BS.cal_bs_mercator_point`.  The returned derivatives are
 
-    ``(dlon, dlat, dkx, dky, damp, dug, dvg, dfreq)``
+    ``(dlon, dlat, dkx, dky, damp, dug, dvg, dphase, dfreq)``
 
     with respect to time.  They include the ``1 / a`` factor for the angular
     coordinates and wavenumbers.
@@ -91,6 +93,9 @@ def core_diffun(
     # d(omega)/dt: explicit time dependence of the background flow.
     # The vorticity terms follow (q_xt * l - q_yt * k) / K**2.
     dfreq = kx * ((fmut + kap * fmvt) + (kap * fmqxt - fmqyt) / kk)
+    # d(Theta)/dt = 2 (k u_M + l v_M) - 2 omega.  The state stores
+    # dimensionless K = k a and L = l a, hence the 1 / a factor below.
+    dphase = 2.0 * (kx * fmu + ky * fmv) / rearth - 2.0 * freq
     # Mercator group velocities and the remaining state derivatives.
     dlon = ug / rearth
     dlat = vg * np.cos(lat) / rearth
@@ -103,7 +108,7 @@ def core_diffun(
     # lets the RK4 update return the stage-averaged group velocity.
     dug = ug
     dvg = vg
-    return dlon, dlat, dkx, dky, damp_dt, dug, dvg, dfreq
+    return dlon, dlat, dkx, dky, damp_dt, dug, dvg, dphase, dfreq
 
 
 @nb.jit(**nb_para_dic)
@@ -114,7 +119,8 @@ def core_rk4_step(y, k1, k2, k3, k4, dt):
     temp[0:5] = y[0:5] + ks[0:5]
     # Store the RK4-weighted group velocity instead of integrating it.
     temp[5, 6] = ks[5, 6] / dt
-    temp[-1] = y[-1] + ks[-1]
+    # The phase (index 7) and frequency (index 8) are integrated normally.
+    temp[7:] = y[7:] + ks[7:]
     return temp
 
 
@@ -182,6 +188,10 @@ class WR:
     rug, rvg : ndarray
         Mercator-frame group velocities ``a d(lambda)/dt`` and
         ``a d(phi)/dt / cos(phi)`` in m s-1.
+    rphase : ndarray
+        Cumulative, unwrapped wave-phase change in radians, with
+        ``d(rphase)/dt = 2 (K u_M + L v_M) / a - 2 omega``, where
+        ``K = k a`` and ``L = l a``.  Valid initial roots start from zero.
     rfreq : ndarray
         Angular frequency of the wave along the ray in rad s-1.
 
@@ -246,6 +256,7 @@ class WR:
 
         # Shape: (time, root, source, initial zonal wavenumber).
         shape = (self.nt, 3, self.nsource, self.nzwn)
+        self.rphase = np.full(shape, undef, dtype=self.all_dtype)
         self.rfreq = np.full(shape, undef, dtype=self.all_dtype)
         self.rlon = np.full(shape, undef, dtype=self.all_dtype)
         self.rlat = np.full(shape, undef, dtype=self.all_dtype)
@@ -372,7 +383,7 @@ class WR:
         return cal_ugvg_extent(fu, fv, fqx, fqy, zwn, mwn)
 
     def ray_initial(self):
-        """Set the initial position, wavenumbers, amplitude, and frequency.
+        """Set the initial position, wavenumbers, amplitude, phase, and frequency.
 
         At each source and each initial zonal wavenumber, the dispersion
         relation is solved for real meridional wavenumbers.  Up to three
@@ -411,27 +422,31 @@ class WR:
             m_val = np.transpose(m_list, (1, 0))
             self.rmwn[idx0, :, :, iz] = m_val
             self.ramp[idx0, :, :, iz] = 1.0
+            valid_root = np.isfinite(m_val)
+            self.rphase[idx0, :, :, iz] = np.where(valid_root, 0.0, undef)
             ug0, vg0 = self.cal_ugvg(fmu, fmv, fmqx, fmqy, kx, m_val)
             self.rug[idx0, :, :, iz] = ug0
             self.rvg[idx0, :, :, iz] = vg0
             self.rfreq[idx0, :, :, iz] = self.freq
 
     def diffun(self, y, t):
-        """Return the time derivative of the eight-component ray state.
+        """Return the time derivative of the nine-component ray state.
 
         The state is ordered as ``[lon, lat, k a, l a, amplitude,
-        ug, vg, frequency]``.  ``lon`` and ``lat`` are in radians, time in
-        seconds, and the wavenumbers are dimensionless.  The returned array
-        has the same shape as ``y``.  If all wavenumbers exceed the guard
-        value or all latitudes leave the sphere, the second return value is
-        one and the caller stops the integration.
+        ug, vg, phase, frequency]``.  ``lon``, ``lat``, and the cumulative
+        phase are in radians; time is in seconds; the wavenumbers are
+        dimensionless.  The returned array has the same shape as ``y``.  If
+        all wavenumbers exceed the guard value or all latitudes leave the
+        sphere, the second return value is one and the caller stops the
+        integration.
         """
-        lon, lat, kx, ky, amp = (
+        lon, lat, kx, ky, amp, freq = (
             y[0],
             y[1],
             y[2],
             y[3],
             y[4],
+            y[-1],
         )
         error_num = 0
         if (np.abs(lat) >= 0.5 * pi).all():
@@ -511,11 +526,13 @@ class WR:
             damp_dt,
             dug,
             dvg,
+            dphase,
             dfreq,
         ) = core_diffun(
             kx,
             ky,
             amp,
+            freq,
             fmu,
             fmv,
             fmut,
@@ -541,10 +558,11 @@ class WR:
         damp_dt[invalid] = np.nan
         dug[invalid] = np.nan
         dvg[invalid] = np.nan
+        dphase[invalid] = np.nan
         dfreq[invalid] = np.nan
         return (
             np.array(
-                [dlon, dlat, dkx, dky, damp_dt, dug, dvg, dfreq],
+                [dlon, dlat, dkx, dky, damp_dt, dug, dvg, dphase, dfreq],
                 dtype=self.all_dtype,
             ),
             error_num,
@@ -585,6 +603,7 @@ class WR:
                 self.ramp[0, :, :, :],
                 self.rug[0, :, :, :],
                 self.rvg[0, :, :, :],
+                self.rphase[0, :, :, :],
                 self.rfreq[0, :, :, :],
             ],
             dtype=self.all_dtype,
@@ -603,6 +622,7 @@ class WR:
             kx_new = result[2]
             ky_new = result[3]
             amp_new = result[4]
+            phase_new = result[7]
             freq_new = result[-1]
 
             # Stop rays that leave the sphere.
@@ -612,6 +632,7 @@ class WR:
             kx_new[invalid] = np.nan
             ky_new[invalid] = np.nan
             amp_new[invalid] = np.nan
+            phase_new[invalid] = np.nan
             freq_new[invalid] = np.nan
 
             # Stop rays whose step exceeds the great-circle displacement guard.
@@ -622,6 +643,7 @@ class WR:
             kx_new[invalid] = np.nan
             ky_new[invalid] = np.nan
             amp_new[invalid] = np.nan
+            phase_new[invalid] = np.nan
             freq_new[invalid] = np.nan
 
             if np.isnan(lon_new).all():
@@ -669,6 +691,7 @@ class WR:
             self.ramp[it + 1, :, :, :] = amp_new
             self.rug[it + 1, :, :, :] = ug_new
             self.rvg[it + 1, :, :, :] = vg_new
+            self.rphase[it + 1, :, :, :] = phase_new
             self.rfreq[it + 1, :, :, :] = freq_new
 
             y = np.array(
@@ -680,6 +703,7 @@ class WR:
                     self.ramp[it + 1, :, :, :],
                     self.rug[it + 1, :, :, :],
                     self.rvg[it + 1, :, :, :],
+                    self.rphase[it + 1, :, :, :],
                     self.rfreq[it + 1, :, :, :],
                 ],
                 dtype=self.all_dtype,
@@ -764,6 +788,7 @@ class WR:
             ramp_var = ds.createVariable("ramp", out_type, dims)
             rug_var = ds.createVariable("rug", out_type, dims)
             rvg_var = ds.createVariable("rvg", out_type, dims)
+            rphase_var = ds.createVariable("rphase", out_type, dims)
             rfreq_var = ds.createVariable("rfreq", out_type, dims)
             # Keep the historical variable name for compatibility.  Use
             # `rpreiod` as the name when reading the file.
@@ -776,6 +801,7 @@ class WR:
             ramp_var[:] = self.ramp
             rug_var[:] = self.rug
             rvg_var[:] = self.rvg
+            rphase_var[:] = self.rphase
             rfreq_var[:] = self.rfreq
             rpreiod_var[:] = 2.0 * np.pi / self.rfreq / 86400.0
 
@@ -795,6 +821,10 @@ class WR:
             rvg_var.long_name = (
                 "Meridional Mercator group velocity a*d(lat)/dt/cos(lat)"
             )
+            rphase_var.units = "rad"
+            rphase_var.long_name = "Cumulative wave-phase change along the ray"
+            rphase_var.initial_phase = "0 rad for every valid initial root"
+            rphase_var.evolution_equation = "dTheta/dt = 2*(K*u_M + L*v_M)/a - 2*omega"
             rfreq_var.units = "rad s-1"
             rfreq_var.long_name = "Angular frequency along the ray"
             rpreiod_var.units = "days"
@@ -816,6 +846,7 @@ class WR:
             "ramp",
             "rug",
             "rvg",
+            "rphase",
             "rfreq",
             "source_lon",
             "source_lat",

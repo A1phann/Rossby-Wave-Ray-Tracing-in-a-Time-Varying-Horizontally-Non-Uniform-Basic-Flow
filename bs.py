@@ -80,6 +80,12 @@ class BS:
         self.lat = np.zeros(nlat, dtype=self.all_dtype_)
         self.lon = np.zeros(nlon, dtype=self.all_dtype_)
 
+    def clean(self):
+        """Release the large background arrays while keeping grid metadata."""
+        for name in ("u", "v", "q", "lat", "lon", "t"):
+            if hasattr(self, name):
+                delattr(self, name)
+
     def getlon(self):
         """Return longitudes in radians."""
         return self.lon

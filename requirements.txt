@@ -1,0 +1,5 @@
+# Core runtime dependencies
+numpy>=1.24
+scipy>=1.10
+netCDF4>=1.6
+numba>=0.59

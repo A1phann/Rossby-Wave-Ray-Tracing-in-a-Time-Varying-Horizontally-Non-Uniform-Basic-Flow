@@ -1,0 +1,3 @@
+# Additional dependency for the reproducible example figure
+-r requirements.txt
+matplotlib>=3.7

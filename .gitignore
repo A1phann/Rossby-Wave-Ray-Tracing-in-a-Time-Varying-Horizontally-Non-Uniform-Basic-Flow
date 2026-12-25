@@ -1,0 +1,21 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.numba_cache*/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+
+# Generated data and example outputs
+data/*.nc
+examples/output/
+*.log
+
+# Office lock/temporary files
+~$*.docx
+~$*.pdf
