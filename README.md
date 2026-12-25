@@ -21,8 +21,8 @@ RWRT_ns 是一个 Python 科研程序，用于在水平非均匀、且**随时�
 
 | 文档 | PDF | Word |
 | --- | --- | --- |
-| 程序说明书（中文） | [PDF](docs/RWRT_ns_Program_Manual_ZH_20261226_v2.pdf) | [DOCX](docs/RWRT_ns_Program_Manual_ZH.docx) |
-| Program manual (English) | [PDF](docs/RWRT_ns_Program_Manual_EN_20261226_v2.pdf) | [DOCX](docs/RWRT_ns_Program_Manual_EN.docx) |
+| 程序说明书（中文） | [PDF](docs/RWRT_ns_Program_Manual_ZH_20261226.pdf) | [DOCX](docs/RWRT_ns_Program_Manual_ZH.docx) |
+| Program manual (English) | [PDF](docs/RWRT_ns_Program_Manual_EN_20261226.pdf) | [DOCX](docs/RWRT_ns_Program_Manual_EN.docx) |
 
 两份说明书均包含原理推导、位相变化诊断、数据格式、参数与输出参考、Li–Yang WRF 衔接、数值实现说明、完整算例、参考文献及 LLM 使用声明。
 
