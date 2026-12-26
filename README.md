@@ -1,5 +1,6 @@
 # RWRT_ns
 **随时间变化的水平非均匀正压基流中的 Rossby 波射线追踪**
+
 **Rossby-wave ray tracing in a time-varying, horizontally non-uniform barotropic flow**
 
 [中文版](#zh) | [English version](#en)
@@ -243,7 +244,9 @@ requirements-example.txt 核心依赖加 matplotlib
 ## LLM 使用声明
 本次修订使用 DeepSeek Harness 中的 AI 编程助手（LLM）辅助完成代码检查、注释英文化、位相诊断接入、数值验证以及 README 和中英文说明书的起草与编辑，使用的模型为 DeepSeek-V4.1-Flash 1214。LLM 输出仅作辅助：控制方程、位相约定、参数选择、署名和最终结果由作者确认并负责；LLM 未被列为作者，也没有生成观测数据。
 ## 致谢
+
 本程序的公式与实现建立在 Li–Yang Rossby 波射线追踪和射线通量工作的基础之上。定常背景场前身与代码组织参考了 [yinan-codes/Rossby-wave-ray-tracing](https://github.com/yinan-codes/Rossby-wave-ray-tracing)，射线追踪结果按前述 NetCDF 约定可衔接 [Li–Yang WRF](https://github.com/yinan-codes/Li-Yang-WRF-for-Rossby-Wave-Ray-Flux)。输出元数据中署名的程序作者为刘一凡、李建平、杨艺楠。转载或改编本代码时请保留适当署名。
+
 ---
 <a id="en"></a>
 # English version
