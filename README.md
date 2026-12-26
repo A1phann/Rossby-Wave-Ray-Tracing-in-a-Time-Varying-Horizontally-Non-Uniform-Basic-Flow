@@ -338,25 +338,33 @@ the basic-state absolute vorticity. The Mercator wind components are
 $U=u/\cos\phi$ and $V=v/\cos\phi$, with $u_M=U$ and $v_M=V$. Subscripts denote
 partial derivatives with respect to time or space. The Rossby-wave dispersion
 relation and group velocity in Mercator coordinates are
+
 $$
 \omega=Uk+Vl+\frac{q_xl-q_yk}{k^2+l^2},
 $$
+
 $$
 u_g=\frac{\partial \omega}{\partial k}=U+\frac{(k^2-l^2)q_y-2klq_x}{(k^2+l^2)^2},
 $$
+
 $$
 v_g=\frac{\partial \omega}{\partial l}=V+\frac{(k^2-l^2)q_x+2klq_y}{(k^2+l^2)^2}.
 $$
+
 As the background flow changes along the ray, the wavenumbers determined by the kinematic wave theory can be written as
+
 $$
 \frac{\mathrm{d}_g k}{\mathrm{d} t}=-kU_x-lV_x+\frac{q_{yx}k-q_{xx}l}{k^2+l^2},
 $$
+
 $$
 \frac{\mathrm{d}_g l}{\mathrm{d} t}=-kU_y-lV_y+\frac{q_{yy}k-q_{xy}l}{k^2+l^2},
 $$
+
 $$
 \frac{\mathrm{d}_g \omega}{\mathrm{d} t}=kU_t+lV_t+\frac{q_{xt}l-q_{yt}k}{k^2+l^2}.
 $$
+
 An overdot denotes a time derivative along the ray, and $u_g,v_g$ are
 Mercator-plane group velocities. The implementation uses the dimensionless
 wavenumbers $K=ka$ and $L=la$, together with background derivatives scaled by
