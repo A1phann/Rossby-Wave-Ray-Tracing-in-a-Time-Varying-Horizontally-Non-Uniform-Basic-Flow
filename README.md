@@ -11,7 +11,7 @@
 <a id="zh"></a>
 # 中文版
 
-RWRT_ns 是一个 Python 科研程序，用于在水平非均匀、且**随时间变化**的正压基流中追踪 Rossby 波射线。给定波源位置和初始纬向波数后，程序积分射线方程，得到每条射线的经度、纬度、局地波数、WKB 振幅因子、群速度、累计位相变化和圆频率，并写入 NetCDF4 文件。非定常水平行星波的理论与气候学特征、以及本程序所用的非定常波波射线框架，参见 Liu and Li (2025)。
+RWRT_ns 是一个 Python 科研程序，用于在水平非均匀、且**随时间变化**的正压基流中追踪 Rossby 波射线。给定波源位置和初始纬向波数后，程序积分射线方程，得到每条射线的经度、纬度、局地波数、WKB 振幅因子、群速度、累计位相变化和圆频率，并写入 NetCDF4 文件。
 
 ![理想时变算例的射线路径与频率演化](docs/figures/ideal_time_varying_rays.png)
 
@@ -94,7 +94,7 @@ wr = RWRT_ns(
 
 ## 波射线方程
 
-采用 Zhao et al. (2026) 的 Rossby 波射线—位相追踪记号。设 $\lambda$、 $\phi$ 为
+采用 Zhao et al. (2026) 的 Rossby 波射线—位相追踪记号。设 $\lambda$、$\phi$ 为
 经度、纬度，$a$ 为地球半径，$q$ 为基流绝对涡度；$U=u/\cos\phi$、$V=v/\cos\phi$
 为墨卡托基流分量，$u_M=U$、$v_M=V$。下标表示对时间或空间坐标的偏导。
 墨卡托波数 $k,l$ 与圆频率 $\omega$ 的 Rossby 波频散关系及群速度为
@@ -304,7 +304,6 @@ requirements-example.txt 核心依赖加 matplotlib
 - Li, Y. J., and J. P. Li, 2012: Propagation of planetary waves in the horizontal non-uniform basic flow (in Chinese). *Chin. J. Geophys.*, **55**, 361–371, https://doi.org/10.6038/j.issn.0001-5733.2012.02.001.
 - Li, Y. J., J. P. Li, F.-F. Jin, and S. Zhao, 2015: Interhemispheric propagation of stationary Rossby waves in a horizontally nonuniform background flow. *J. Atmos. Sci.*, **72**, 3233–3256, https://doi.org/10.1175/JAS-D-14-0239.1.
 - Li, Y. J., J. Feng, J. P. Li, and A. Hu, 2019: Equatorial windows and barriers for stationary Rossby wave propagation. *J. Climate*, **32**, 6117–6135, https://doi.org/10.1175/JCLI-D-18-0722.1.
-- Liu, Y. F., and J. P. Li, 2025: The theory and climatological characteristics of nonstationary horizontally planetary waves. *Climate Dyn.*, **63**, 402, https://doi.org/10.1007/s00382-025-07860-z.
 - Yang, G. Y., and B. J. Hoskins, 1996: Propagation of Rossby waves of nonzero frequency. *J. Atmos. Sci.*, **53**, 2365–2378, https://doi.org/10.1175/1520-0469(1996)053%3C2365:PORWON%3E2.0.CO;2.
 - Yang, Y. N., and J. P. Li, 2025: Novel monsoon indices based on vector projection and directed angle for measuring the East Asian summer monsoon. *Climate Dyn.*, **63**, 210, https://doi.org/10.1007/s00382-025-07696-7.
 - Zhao, S., J. P. Li, and Y. J. Li, 2015: Dynamics of an interhemispheric teleconnection across the critical latitude through a southerly duct during boreal winter. *J. Climate*, **28**, 7437–7456, https://doi.org/10.1175/JCLI-D-14-00425.1.
@@ -328,9 +327,7 @@ RWRT_ns integrates the ray equations of barotropic Rossby waves when the backgro
 wind `(u, v)` is a function of longitude, latitude, **and time**. Starting from
 prescribed source locations and initial zonal wavenumbers, it propagates the
 longitude, latitude, local wavenumbers, WKB amplitude factor, group velocity,
-cumulative phase change, and angular frequency of each wave ray. The theory of
-nonstationary waves and the nonstationary wave-ray framework used here are
-described by Liu and Li (2025).
+cumulative phase change, and angular frequency of each wave ray.
 
 ![Ray paths and evolving frequency for the idealised time-varying example](docs/figures/ideal_time_varying_rays.png)
 
@@ -750,7 +747,6 @@ horizontally non-uniform basic flows:
 - Li, Y. J., and J. P. Li, 2012: Propagation of planetary waves in the horizontal non-uniform basic flow (in Chinese). *Chin. J. Geophys.*, **55**, 361–371, https://doi.org/10.6038/j.issn.0001-5733.2012.02.001.
 - Li, Y. J., J. P. Li, F.-F. Jin, and S. Zhao, 2015: Interhemispheric propagation of stationary Rossby waves in a horizontally nonuniform background flow. *J. Atmos. Sci.*, **72**, 3233–3256, https://doi.org/10.1175/JAS-D-14-0239.1.
 - Li, Y. J., J. Feng, J. P. Li, and A. Hu, 2019: Equatorial windows and barriers for stationary Rossby wave propagation. *J. Climate*, **32**, 6117–6135, https://doi.org/10.1175/JCLI-D-18-0722.1.
-- Liu, Y. F., and J. P. Li, 2025: The theory and climatological characteristics of nonstationary horizontally planetary waves. *Climate Dyn.*, **63**, 402, https://doi.org/10.1007/s00382-025-07860-z.
 - Yang, G. Y., and B. J. Hoskins, 1996: Propagation of Rossby waves of nonzero frequency. *J. Atmos. Sci.*, **53**, 2365–2378, https://doi.org/10.1175/1520-0469(1996)053%3C2365:PORWON%3E2.0.CO;2.
 - Yang, Y. N., and J. P. Li, 2025: Novel monsoon indices based on vector projection and directed angle for measuring the East Asian summer monsoon. *Climate Dyn.*, **63**, 210, https://doi.org/10.1007/s00382-025-07696-7.
 - Zhao, S., J. P. Li, and Y. J. Li, 2015: Dynamics of an interhemispheric teleconnection across the critical latitude through a southerly duct during boreal winter. *J. Climate*, **28**, 7437–7456, https://doi.org/10.1175/JCLI-D-14-00425.1.
