@@ -369,10 +369,13 @@ An overdot denotes a time derivative along the ray, and $u_g,v_g$ are
 Mercator-plane group velocities. The implementation uses the dimensionless
 wavenumbers $K=ka$ and $L=la$, together with background derivatives scaled by
 $a$.
+
 The cumulative phase change $\Theta$ is integrated with the ray state:
+
 $$
 \frac{\mathrm{d}_g \Theta}{\mathrm{d} t}=2\left(ku_M+lv_M\right)-2\omega
 $$
+
 Each valid initial root starts from $\Theta(t_0)=0$. $\Theta$ is stored in radians,
 is not wrapped modulo $2\pi$, and does not feed back into the trajectory,
 wavenumbers, group velocity, or frequency. Here $\omega$ is the current evolved
