@@ -120,7 +120,9 @@ $$
 | 经向风 | `v`, `vwnd`, `v-wind`, `V` | `(time, lat, lon)` |
 | 经度（可选） | `lon`, `longitude`, `Lon`, `Longitude` | `(lon,)` |
 | 纬度（可选） | `lat`, `latitude`, `Lat`, `Latitude` | `(lat,)` |
+
 风场单位为 m/s。坐标单位为度，可以递增或递减；读入后坐标转换为弧度，并与对应数据轴一起整理为递增顺序。若缺少坐标变量，则使用默认的规则全球网格。
+
 重要约定：
 - **只能使用等间距网格。** 插值假定网格等间距；高斯网格或曲线网格必须先插值到规则网格。坐标非单调或非等间距时会报错。
 - **时间由 `dt` 定义，而不是由文件中的 `time` 变量定义。** 程序按风场的时间维长度构造 `t = arange(nt) * dt`。输入文件中的任何 `time` 变量都会被忽略；`dt` 必须等于记录的实际间隔。
@@ -145,6 +147,7 @@ $$
 | `cal_dtype` | 文本 | 计算精度；当前只支持 `float64` |
 | `inputuv` | 路径 | 输入背景 NetCDF 文件 |
 | `wrfile` | 路径 | 输出射线 NetCDF 文件 |
+
 `RWRT_ns` 返回填充后的 `WR` 对象。底层 `WR` 类还接受 `cut_off` 参数（默认每 3600 s 0.1 rad，随 `tstep` 线性缩放），用于设置单步大圆位移保护阈值。
 ## 输出
 输出为 NetCDF4 文件。射线诊断量的维度为
@@ -167,6 +170,7 @@ $$
 | `source_lon`, `source_lat` | `(source,)` | 度 | 波源位置 |
 | `time_index` | `(time,)` | 1 | 存储时间层索引 |
 | `time` | `(time,)` | s | `tstart + time_index * tstep` |
+
 使用说明：
 - **`rlon` 是连续坐标，未折回到 [0, 360)。** 它可以超过 360°，算例中达到约 920°。可直接用作展开坐标；若地图要求 `[0, 360)`，应先折回并在跳变处断开连线。
 - **`rug` 和 `rvg` 是墨卡托平面中的群速度分量**，不是球面上通常的向东/向北地面传播速度。它们分别等于 `a*d(lambda)/dt` 和 `a*d(phi)/dt/cos(phi)`。
@@ -395,10 +399,12 @@ wind on a regular longitude-latitude grid and a time dimension:
 | Meridional wind | `v`, `vwnd`, `v-wind`, `V` | `(time, lat, lon)` |
 | Longitude (optional) | `lon`, `longitude`, `Lon`, `Longitude` | `(lon,)` |
 | Latitude (optional) | `lat`, `latitude`, `Lat`, `Latitude` | `(lat,)` |
+
 Wind is read in m/s. Coordinates are in degrees and may be increasing or
 decreasing. They are converted to radians and sorted to increasing order,
 together with the corresponding data axes. Missing coordinate variables are
 replaced by a regular global grid.
+
 Important conventions:
 - **Uniform grid only.** The interpolation uses regular spacing; Gaussian or
   curvilinear grids must be regridded first. Non-monotonic or non-uniform
@@ -434,6 +440,7 @@ Important conventions:
 | `cal_dtype` | text | Calculation precision; only `float64` is supported |
 | `inputuv` | path | Input background NetCDF file |
 | `wrfile` | path | Output ray NetCDF file |
+
 `RWRT_ns` returns the populated `WR` object. The lower-level `WR` class also has
 a `cut_off` argument (default 0.1 rad per 3600 s, scaled linearly with `tstep`)
 that sets the single-step great-circle displacement guard.
@@ -461,6 +468,7 @@ longitude as the inner loop; the ordering is also recorded by `source_index`,
 | `source_lon`, `source_lat` | `(source,)` | degrees | Source positions |
 | `time_index` | `(time,)` | 1 | Stored time-level index |
 | `time` | `(time,)` | s | `tstart + time_index * tstep` |
+
 Notes for users:
 - **`rlon` is continuous and is not wrapped.** It can exceed 360° (the example
   reaches about 920°). Use it as an unwrapped coordinate or wrap it explicitly
