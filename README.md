@@ -244,11 +244,13 @@ longitude, latitude, local wavenumbers, WKB amplitude factor, group velocity,
 cumulative phase change, and angular frequency of each wave ray. The theory of
 nonstationary waves and the nonstationary wave-ray framework used here are
 described by Liu and Li (2025).
+
 ![Ray paths and evolving frequency for the idealised time-varying example](docs/figures/ideal_time_varying_rays.png)
 *Twelve-day ray integration for a periodically modulated solid-body zonal flow.
 Panel (a) shows ray paths (continuous longitude, not wrapped); panel (b) shows
 that frequency is no longer constant along a ray in a time-dependent basic state.
 The example is fully reproducible with [`examples/ideal_time_varying.py`](examples/ideal_time_varying.py).*
+
 ---
 ## Documentation
 | Document | PDF | Word |
