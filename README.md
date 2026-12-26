@@ -273,9 +273,11 @@ The example is fully reproducible with [`examples/ideal_time_varying.py`](exampl
 | --- | --- | --- |
 | Program manual (English) | [PDF](docs/RWRT_ns_Program_Manual_EN_20261226.pdf) | [DOCX](docs/RWRT_ns_Program_Manual_EN.docx) |
 | Program manual (Chinese) | [PDF](docs/RWRT_ns_Program_Manual_ZH_20261226.pdf) | [DOCX](docs/RWRT_ns_Program_Manual_ZH.docx) |
+
 Both manuals contain the theory, the phase-change diagnostic, the data format,
 the parameter and output reference, the Li–Yang WRF workflow, numerical
 implementation notes, the worked example, references, and the LLM use disclosure.
+
 ## Requirements
 - Python 3.10 or newer (tested with Python 3.12.9)
 - `numpy`, `scipy`, `netCDF4`, and `numba`
