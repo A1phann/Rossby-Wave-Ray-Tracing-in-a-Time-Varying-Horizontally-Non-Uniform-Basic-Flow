@@ -65,10 +65,11 @@ wr = RWRT_ns(
 ```
 返回的 `WR` 对象可用于访问内存中的数组（`rlon`、`rlat`、`rphase`、`rfreq` 等）。
 ## 波射线方程
-采用 Zhao et al. (2026) 的 Rossby 波射线—位相追踪记号。设 $\lambda$、 $\phi$ 为
-经度、纬度， $a$ 为地球半径， $q$ 为基流绝对涡度； $U=u/\cos\phi$、 $V=v/\cos\phi$
-为墨卡托基流分量， $u_M=U$、 $v_M=V$。下标表示对时间或空间坐标的偏导。
+采用 Zhao et al. (2026) 的 Rossby 波射线—位相追踪记号。设 $\lambda$ 、 $\phi$ 为
+经度、纬度， $a$ 为地球半径， $q$ 为基流绝对涡度； $U=u/\cos\phi$ 、 $V=v/\cos\phi$ 
+为墨卡托基流分量， $u_M=U$ 、 $v_M=V$ 。下标表示对时间或空间坐标的偏导。
 墨卡托波数 $k,l$ 与圆频率 $\omega$ 的 Rossby 波频散关系及群速度为
+
 $$
 \omega=Uk+Vl+\frac{q_xl-q_yk}{k^2+l^2},
 $$
@@ -82,6 +83,7 @@ v_g=\frac{\partial \omega}{\partial l}=V+\frac{(k^2-l^2)q_x+2klq_y}{(k^2+l^2)^2}
 $$
 
 由运动学方程为
+
 $$
 \frac{\mathrm{d}_g k}{\mathrm{d} t}=-kU_x-lV_x+\frac{q_{yx}k-q_{xx}l}{k^2+l^2},
 $$
@@ -93,13 +95,16 @@ $$
 $$
 \frac{\mathrm{d}_g \omega}{\mathrm{d} t}=kU_t+lV_t+\frac{q_{xt}l-q_{yt}k}{k^2+l^2}.
 $$
+
 其中点号表示沿射线的时间导数， $u_g,v_g$ 是墨卡托平面上的群速度。程序采用
-无量纲波数 $K=ka$、 $L=la$ 及经 $a$ 缩放的背景导数字段计算上述方程。
+无量纲波数 $K=ka$ 、 $L=la$ 及经 $a$ 缩放的背景导数字段计算上述方程。
 累计位相变化 $\Theta$ 与射线状态一起积分：
+
 $$
 \frac{\mathrm{d}_g \Theta}{\mathrm{d} t}=2\left(ku_M+lv_M\right)-2\omega
 $$
-每个有效初始根取 $\Theta(t_0)=0$； $\Theta$ 以弧度存储且不折回 $2\pi$，不反馈
+
+每个有效初始根取 $\Theta(t_0)=0$； $\Theta$ 以弧度存储且不折回 $2\pi$ ，不反馈
 到轨迹、波数、群速度或频率。这里 $\omega$ 是当前演化的圆频率 `rfreq`，不是固定
 的初始频率。
 ## 输入数据
