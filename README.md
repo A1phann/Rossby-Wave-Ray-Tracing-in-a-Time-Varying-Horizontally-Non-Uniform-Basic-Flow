@@ -72,19 +72,24 @@ wr = RWRT_ns(
 $$
 \omega=Uk+Vl+\frac{q_xl-q_yk}{k^2+l^2},
 $$
+
 $$
 u_g=\frac{\partial \omega}{\partial k}=U+\frac{(k^2-l^2)q_y-2klq_x}{(k^2+l^2)^2},
 $$
+
 $$
 v_g=\frac{\partial \omega}{\partial l}=V+\frac{(k^2-l^2)q_x+2klq_y}{(k^2+l^2)^2}.
 $$
+
 由运动学方程为
 $$
 \frac{\mathrm{d}_g k}{\mathrm{d} t}=-kU_x-lV_x+\frac{q_{yx}k-q_{xx}l}{k^2+l^2},
 $$
+
 $$
 \frac{\mathrm{d}_g l}{\mathrm{d} t}=-kU_y-lV_y+\frac{q_{yy}k-q_{xy}l}{k^2+l^2},
 $$
+
 $$
 \frac{\mathrm{d}_g \omega}{\mathrm{d} t}=kU_t+lV_t+\frac{q_{xt}l-q_{yt}k}{k^2+l^2}.
 $$
