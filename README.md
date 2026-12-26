@@ -1,7 +1,10 @@
-# RWRT_ns
-**随时间变化的水平非均匀正压基流中的 Rossby 波射线追踪**
+# 随时间变化的水平非均匀正压基流中的Rossby波射线追踪
 
-**Rossby-wave ray tracing in a time-varying, horizontally non-uniform barotropic flow**
+**刘一凡、李建平、杨艺楠**
+
+# Rossby-wave ray tracing in a time-varying, horizontally non-uniform barotropic flow
+
+**LIU Yifan; LI Jianping; YANG Yinan**
 
 [中文版](#zh) | [English version](#en)
 ---
