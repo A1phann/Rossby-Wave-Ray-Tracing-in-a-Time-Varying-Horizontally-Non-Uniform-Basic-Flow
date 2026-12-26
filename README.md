@@ -94,7 +94,7 @@ wr = RWRT_ns(
 
 ## 波射线方程
 
-采用 Zhao et al. (2026) 的 Rossby 波射线—位相追踪记号。设 $\lambda$、$\phi$ 为
+采用 Zhao et al. (2026) 的 Rossby 波射线—位相追踪记号。设 $\lambda$、 $\phi$ 为
 经度、纬度，$a$ 为地球半径，$q$ 为基流绝对涡度；$U=u/\cos\phi$、$V=v/\cos\phi$
 为墨卡托基流分量，$u_M=U$、$v_M=V$。下标表示对时间或空间坐标的偏导。
 墨卡托波数 $k,l$ 与圆频率 $\omega$ 的 Rossby 波频散关系及群速度为
