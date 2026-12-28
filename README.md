@@ -106,7 +106,7 @@ $$
 累计位相变化 $\Theta$ 与射线状态一起积分：
 
 $$
-\frac{\mathrm{d}_g \Theta}{\mathrm{d} t}=2\left(ku_M+lv_M\right)-2\omega
+\frac{\mathrm{d}_g \Theta}{\mathrm{d} t}=2\left(kU+lV-\omega\right)
 $$
 
 每个有效初始根取 $\Theta(t_0)=0$； $\Theta$ 以弧度存储且不折回 $2\pi$ ，不反馈
@@ -383,7 +383,7 @@ $a$.
 The cumulative phase change $\Theta$ is integrated with the ray state:
 
 $$
-\frac{\mathrm{d}_g \Theta}{\mathrm{d} t}=2\left(ku_M+lv_M\right)-2\omega
+\frac{\mathrm{d}_g \Theta}{\mathrm{d} t}=2\left(kU+lV-\omega\right)
 $$
 
 Each valid initial root starts from $\Theta(t_0)=0$. $\Theta$ is stored in radians,
