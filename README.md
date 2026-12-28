@@ -72,7 +72,7 @@ wr = RWRT_ns(
 ## 波射线方程
 采用 Zhao et al. (2026) 的 Rossby 波射线—位相追踪记号。设 $\lambda$ 、 $\phi$ 为
 经度、纬度， $a$ 为地球半径， $q$ 为基流绝对涡度； $U=u/\cos\phi$ 、 $V=v/\cos\phi$ 
-为墨卡托基流分量， $u_M=U$ 、 $v_M=V$ 。下标表示对时间或空间坐标的偏导。
+为墨卡托基流分量。下标表示对时间或空间坐标的偏导。
 墨卡托波数 $k,l$ 与圆频率 $\omega$ 的 Rossby 波频散关系及群速度为
 
 $$
@@ -87,7 +87,7 @@ $$
 v_g=\frac{\partial \omega}{\partial l}=V+\frac{(k^2-l^2)q_x+2klq_y}{(k^2+l^2)^2}.
 $$
 
-由运动学方程为
+由运动学方程：
 
 $$
 \frac{\mathrm{d}_g k}{\mathrm{d} t}=-kU_x-lV_x+\frac{q_{yx}k-q_{xx}l}{k^2+l^2},
@@ -345,7 +345,7 @@ The returned `WR` object also gives access to the in-memory arrays (`rlon`,
 Using the Rossby-wave ray and phase-tracing notation of Zhao et al. (2026), let
 $\lambda$ and $\phi$ be longitude and latitude, $a$ the Earth radius, and $q$
 the basic-state absolute vorticity. The Mercator wind components are
-$U=u/\cos\phi$ and $V=v/\cos\phi$, with $u_M=U$ and $v_M=V$. Subscripts denote
+$U=u/\cos\phi$ and $V=v/\cos\phi$. Subscripts denote
 partial derivatives with respect to time or space. The Rossby-wave dispersion
 relation and group velocity in Mercator coordinates are
 
